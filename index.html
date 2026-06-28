@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arletta 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+    transition: background 1.5s ease;
+    position: relative;
+  }
+
+  /* ── NEUTRAL START ── */
+  body.start {
+    background: linear-gradient(160deg, #fff0f8 0%, #fce7f3 30%, #f5f0ff 65%, #eef6ff 100%);
+  }
+
+  /* ── SAD STATE ── */
+  body.sad {
+    background: linear-gradient(180deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+  }
+
+  /* ── HAPPY STATE ── */
+  body.happy {
+    background: linear-gradient(180deg, #87CEEB 0%, #b0e0ff 60%, #90ee90 100%);
+  }
+
+  /* ══ TITLE ══ */
+  #title-wrap {
+    position: absolute;
+    top: 8vh;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: dropIn 1s cubic-bezier(.22,1,.36,1) 0.4s forwards;
+  }
+
+  #title-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  #title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: #111;
+    text-shadow:
+      0 2px 0 #333,
+      0 4px 20px rgba(0,0,0,0.18);
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Floating roses around the title */
+  .rose {
+    position: absolute;
+    font-size: 2.2rem;
+    pointer-events: none;
+    z-index: 2;
+    animation: roseFloat 3s ease-in-out infinite alternate;
+  }
+  .rose:nth-child(1)  { top: -30px; left: -50px;  animation-delay: 0s;    font-size: 2.6rem; }
+  .rose:nth-child(2)  { top: -20px; right: -50px; animation-delay: 0.4s;  font-size: 2.2rem; }
+  .rose:nth-child(3)  { top: 50%;  left: -60px;  animation-delay: 0.8s;  font-size: 1.8rem; transform: translateY(-50%); }
+  .rose:nth-child(4)  { top: 50%;  right: -60px; animation-delay: 0.3s;  font-size: 2rem;   transform: translateY(-50%); }
+  .rose:nth-child(5)  { bottom: -20px; left: 10%; animation-delay: 0.6s; font-size: 2rem; }
+  .rose:nth-child(6)  { bottom: -25px; right: 12%; animation-delay: 1s;  font-size: 1.8rem; }
+  .rose:nth-child(7)  { top: -35px; left: 30%;   animation-delay: 0.2s;  font-size: 1.6rem; }
+  .rose:nth-child(8)  { top: -30px; right: 28%;  animation-delay: 0.7s;  font-size: 1.9rem; }
+
+  @keyframes roseFloat {
+    from { transform: translateY(0px) rotate(-8deg); }
+    to   { transform: translateY(-10px) rotate(8deg); }
+  }
+  .rose:nth-child(3) { animation: roseFloatMid 3s ease-in-out infinite alternate; }
+  .rose:nth-child(4) { animation: roseFloatMid 3s ease-in-out 0.3s infinite alternate; }
+  @keyframes roseFloatMid {
+    from { transform: translateY(-50%) rotate(-8deg); }
+    to   { transform: translateY(calc(-50% - 10px)) rotate(8deg); }
+  }
+
+  @keyframes dropIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══ QUESTION BOX ══ */
+  #question-wrap {
+    position: absolute;
+    top: 42vh;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.6s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  #question {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: #7c3aed;
+    text-shadow: 0 2px 12px rgba(124,58,237,0.15);
+    margin-bottom: 2rem;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 0.8rem 3rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.04em;
+  }
+
+  .btn:hover { transform: scale(1.08); }
+  .btn:active { transform: scale(0.96); }
+
+  #btn-yes {
+    background: linear-gradient(135deg, #f9a8d4, #c084fc);
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(249,168,212,0.5);
+  }
+
+  #btn-no {
+    background: linear-gradient(135deg, #93c5fd, #818cf8);
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(147,197,253,0.5);
+  }
+
+  /* ══ RAIN ══ */
+  #rain-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 5;
+    display: none;
+  }
+
+  .raindrop {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, #93c5fd);
+    border-radius: 2px;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-60px); }
+    to   { transform: translateY(110vh); }
+  }
+
+  /* ══ SAD FACE ══ */
+  #sad-face {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10;
+  }
+
+  #sad-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  #sad-face .face { font-size: 8rem; }
+  #sad-face .sad-text {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #90cdf4;
+    margin-top: 1rem;
+  }
+
+  /* Sad animals */
+  .sad-animal {
+    position: absolute;
+    font-size: 3.8rem;
+    z-index: 11;
+    opacity: 0;
+    animation: animalSlideIn 0.8s cubic-bezier(.34,1.2,.64,1) forwards, sadSway 3s ease-in-out infinite;
+  }
+
+  @keyframes animalSlideIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.5); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes sadSway {
+    0%,100% { transform: rotate(-6deg); }
+    50%     { transform: rotate(6deg); }
+  }
+
+  .puddle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(147,197,253,0.45), transparent 70%);
+    animation: puddleGrow 2s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes puddleGrow {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .tear {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: tearFall 1.8s ease-in infinite;
+    opacity: 0;
+  }
+
+  @keyframes tearFall {
+    0%   { opacity: 0; transform: translateY(0); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(55px); }
+  }
+
+  #thunder-cloud {
+    position: absolute;
+    top: 3vh; left: 4vw;
+    font-size: 5rem;
+    opacity: 0;
+    animation: cloudIn 1s ease 0.3s forwards, thunderFlash 4s ease-in-out 1.5s infinite;
+    z-index: 12;
+  }
+
+  @keyframes cloudIn {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes thunderFlash {
+    0%,90%,100% { filter: none; }
+    92% { filter: brightness(2) drop-shadow(0 0 12px #fff); }
+  }
+
+  #lightning {
+    position: absolute;
+    top: 8vh; left: 8vw;
+    font-size: 3rem;
+    opacity: 0;
+    animation: lightningBolt 4s ease-in-out 1.5s infinite;
+    z-index: 12;
+  }
+
+  @keyframes lightningBolt {
+    0%,89%,95%,100% { opacity: 0; }
+    91%,93% { opacity: 1; }
+  }
+
+  /* ══ HAPPY SCENE ══ */
+  #happy-scene {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10;
+  }
+
+  /* Sun */
+  #sun {
+    position: absolute;
+    top: 6vh; right: 8vw;
+    width: 110px; height: 110px;
+    background: radial-gradient(circle, #ffe066 60%, #fbbf24);
+    border-radius: 50%;
+    box-shadow: 0 0 60px 20px rgba(255,224,102,0.5);
+    animation: sunRise 1.2s cubic-bezier(.22,1,.36,1) forwards, spin 12s linear infinite 1.2s;
+    transform: scale(0);
+  }
+
+  @keyframes sunRise { to { transform: scale(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Sun rays */
+  .ray {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 6px; height: 34px;
+    background: #ffe066;
+    border-radius: 3px;
+    transform-origin: 50% 0%;
+    margin-left: -3px;
+    animation: pulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
+
+  /* Happy message */
+  #happy-msg {
+    position: absolute;
+    top: 10vh;
+    width: 100%;
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    background: linear-gradient(135deg, #f9a8d4, #fbbf24, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: popIn 0.9s cubic-bezier(.34,1.56,.64,1) 0.3s both;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* Ground */
+  #ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28vh;
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    border-radius: 60% 60% 0 0 / 20% 20% 0 0;
+    animation: groundRise 1s ease 0.2s both;
+    transform: translateY(100%);
+  }
+
+  @keyframes groundRise { to { transform: translateY(0); } }
+
+  /* Trees */
+  .tree {
+    position: absolute;
+    bottom: 25vh;
+    display: flex; flex-direction: column; align-items: center;
+    animation: treePop cubic-bezier(.34,1.56,.64,1) both;
+    transform-origin: bottom center;
+  }
+
+  @keyframes treePop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .tree-crown {
+    width: 70px; height: 80px;
+    background: radial-gradient(circle at 40% 40%, #4ade80, #15803d);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  }
+
+  .tree-trunk {
+    width: 16px; height: 28px;
+    background: linear-gradient(to right, #92400e, #b45309);
+    border-radius: 2px;
+  }
+
+  /* Bunnies */
+  .bunny {
+    position: absolute;
+    bottom: 27vh;
+    font-size: 3rem;
+    animation: bounceIn cubic-bezier(.34,1.56,.64,1) both, hop 2s ease-in-out infinite;
+  }
+
+  @keyframes bounceIn {
+    from { transform: scale(0) translateY(40px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  @keyframes hop {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+  }
+
+  /* Flowers */
+  .flower {
+    position: absolute;
+    bottom: 26vh;
+    font-size: 2rem;
+    animation: flowerPop cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  @keyframes flowerPop {
+    from { transform: scale(0) rotate(-45deg); }
+    to   { transform: scale(1) rotate(0deg); }
+  }
+
+  /* ══ REPLAY BTN ══ */
+  .replay-btn {
+    position: absolute;
+    bottom: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.6rem 2rem;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+    z-index: 20;
+    display: none;
+  }
+  .replay-btn:hover { background: rgba(255,255,255,0.4); }
+
+  /* ══ SPARKLES ══ */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 1.5rem;
+    animation: sparkleFloat 1.2s ease-out forwards;
+  }
+  @keyframes sparkleFloat {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to   { opacity: 0; transform: translateY(-80px) scale(0.3); }
+  }
+</style>
+</head>
+<body class="start">
+
+<!-- Rain -->
+<div id="rain-container"></div>
+
+<!-- Title (always shown initially) -->
+<div id="title-wrap">
+  <div id="title-container">
+    <span class="rose">🌹</span>
+    <span class="rose">🌸</span>
+    <span class="rose">🌹</span>
+    <span class="rose">🌸</span>
+    <span class="rose">🌷</span>
+    <span class="rose">🌹</span>
+    <span class="rose">🌸</span>
+    <span class="rose">🌷</span>
+    <div id="title">Arletta</div>
+  </div>
+</div>
+
+<!-- Question -->
+<div id="question-wrap">
+  <div id="question">🎮 Zagramy w Roblox?</div>
+  <div class="btn-row">
+    <button class="btn" id="btn-yes" onclick="goHappy()">TAK 🎉</button>
+    <button class="btn" id="btn-no"  onclick="goSad()">NIE 😔</button>
+  </div>
+</div>
+
+<!-- Sad face -->
+<div id="sad-face">
+  <div id="thunder-cloud">⛈️</div>
+  <div id="lightning">⚡</div>
+  <div id="sad-center">
+    <div class="face">😢</div>
+    <div class="sad-text">Okej... może następnym razem...</div>
+  </div>
+</div>
+
+<!-- Happy scene -->
+<div id="happy-scene">
+  <div id="sun">
+    <!-- rays generated by JS -->
+  </div>
+  <div id="happy-msg">Yay! Gramy! 🎮✨</div>
+  <div id="ground"></div>
+</div>
+
+<!-- Replay -->
+<button class="replay-btn" id="replay-btn" onclick="reset()">↩ Zagraj jeszcze raz</button>
+
+<script>
+  /* ── Rain setup ── */
+  const rainEl = document.getElementById('rain-container');
+  function createRain() {
+    for (let i = 0; i < 80; i++) {
+      const d = document.createElement('div');
+      d.className = 'raindrop';
+      d.style.left = Math.random() * 100 + 'vw';
+      d.style.height = (40 + Math.random() * 60) + 'px';
+      d.style.animationDuration = (0.6 + Math.random() * 0.8) + 's';
+      d.style.animationDelay = (Math.random() * 2) + 's';
+      rainEl.appendChild(d);
+    }
+  }
+  createRain();
+
+  /* ── Sun rays ── */
+  const sunEl = document.getElementById('sun');
+  for (let i = 0; i < 12; i++) {
+    const r = document.createElement('div');
+    r.className = 'ray';
+    r.style.transform = `rotate(${i * 30}deg) translateY(-68px)`;
+    r.style.animationDelay = (i * 0.15) + 's';
+    sunEl.appendChild(r);
+  }
+
+  /* ── Sad path ── */
+  function goSad() {
+    document.getElementById('question-wrap').style.display = 'none';
+    document.getElementById('title-wrap').style.display = 'none';
+    document.body.className = 'sad';
+    rainEl.style.display = 'block';
+    const sadFace = document.getElementById('sad-face');
+    sadFace.style.display = 'block';
+    document.getElementById('replay-btn').style.display = 'block';
+
+    // Spawn sad animals
+    const animals = [
+      { emoji: '🐶', left: '10vw', bottom: '18vh', delay: 0.5 },
+      { emoji: '🐱', left: '22vw', bottom: '20vh', delay: 0.8 },
+      { emoji: '🐻', left: '70vw', bottom: '18vh', delay: 0.6 },
+      { emoji: '🐸', left: '82vw', bottom: '20vh', delay: 1.0 },
+      { emoji: '🐧', left: '46vw', bottom: '16vh', delay: 1.2 },
+    ];
+
+    animals.forEach(({ emoji, left, bottom, delay }) => {
+      // Puddle
+      const puddle = document.createElement('div');
+      puddle.className = 'puddle';
+      puddle.style.left = left;
+      puddle.style.bottom = `calc(${bottom} - 14px)`;
+      puddle.style.width = '70px';
+      puddle.style.height = '22px';
+      puddle.style.animationDelay = (delay + 0.4) + 's';
+      sadFace.appendChild(puddle);
+
+      // Animal
+      const a = document.createElement('div');
+      a.className = 'sad-animal';
+      a.textContent = emoji;
+      a.style.left = left;
+      a.style.bottom = bottom;
+      a.style.animationDelay = delay + 's, ' + (delay + 0.8) + 's';
+      sadFace.appendChild(a);
+
+      // Tears (2 per animal)
+      for (let t = 0; t < 2; t++) {
+        const tear = document.createElement('div');
+        tear.className = 'tear';
+        tear.textContent = '💧';
+        tear.style.left = `calc(${left} + ${t === 0 ? '6px' : '22px'})`;
+        tear.style.bottom = `calc(${bottom} + 28px)`;
+        tear.style.animationDelay = (delay + t * 0.5) + 's';
+        tear.style.animationDuration = (1.6 + t * 0.3) + 's';
+        sadFace.appendChild(tear);
+      }
+    });
+  }
+
+  /* ── Happy path ── */
+  function goHappy() {
+    document.getElementById('question-wrap').style.display = 'none';
+    document.getElementById('title-wrap').style.display = 'none';
+    document.body.className = 'happy';
+
+    const scene = document.getElementById('happy-scene');
+    scene.style.display = 'block';
+
+    // Trees
+    const treeData = [
+      { left: '8vw',  delay: 0.5 },
+      { left: '16vw', delay: 0.7 },
+      { left: '78vw', delay: 0.6 },
+      { left: '88vw', delay: 0.9 },
+      { left: '50vw', delay: 1.1 },
+    ];
+    treeData.forEach(({ left, delay }) => {
+      const t = document.createElement('div');
+      t.className = 'tree';
+      t.style.left = left;
+      t.style.animationDuration = '0.7s';
+      t.style.animationDelay = delay + 's';
+      t.innerHTML = '<div class="tree-crown"></div><div class="tree-trunk"></div>';
+      scene.appendChild(t);
+    });
+
+    // Bunnies
+    const bunnyData = [
+      { left: '30vw', delay: 1.2, hopDelay: '0s'    },
+      { left: '62vw', delay: 1.4, hopDelay: '0.5s'  },
+    ];
+    bunnyData.forEach(({ left, delay, hopDelay }) => {
+      const b = document.createElement('div');
+      b.className = 'bunny';
+      b.textContent = '🐰';
+      b.style.left = left;
+      b.style.animationDuration = `0.7s, 2s`;
+      b.style.animationDelay = `${delay}s, ${delay + 0.8}s`;
+      scene.appendChild(b);
+    });
+
+    // Flowers
+    ['15vw','35vw','55vw','72vw','92vw'].forEach((left, i) => {
+      const f = document.createElement('div');
+      f.className = 'flower';
+      f.textContent = ['🌸','🌼','🌺','🌷','🌻'][i];
+      f.style.left = left;
+      f.style.animationDuration = '0.6s';
+      f.style.animationDelay = (1.0 + i * 0.15) + 's';
+      scene.appendChild(f);
+    });
+
+    // Sparkles burst
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => spawnSparkle(), i * 80);
+    }
+
+    document.getElementById('replay-btn').style.display = 'block';
+  }
+
+  function spawnSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = ['✨','⭐','🌟','💫'][Math.floor(Math.random() * 4)];
+    s.style.left = (10 + Math.random() * 80) + 'vw';
+    s.style.top  = (10 + Math.random() * 60) + 'vh';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+
+  /* ── Reset ── */
+  function reset() {
+    // Remove dynamic elements
+    document.querySelectorAll('.tree, .bunny, .flower, .sad-animal, .puddle, .tear').forEach(e => e.remove());
+    document.body.className = 'start';
+    rainEl.style.display = 'none';
+    document.getElementById('sad-face').style.display = 'none';
+    document.getElementById('happy-scene').style.display = 'none';
+    document.getElementById('replay-btn').style.display = 'none';
+    document.getElementById('title-wrap').style.display = 'block';
+    document.getElementById('title-wrap').style.opacity = '1';
+    document.getElementById('title-wrap').style.transform = 'none';
+    document.getElementById('question-wrap').style.display = 'block';
+    document.getElementById('question-wrap').style.opacity = '1';
+  }
+</script>
+</body>
+</html>
